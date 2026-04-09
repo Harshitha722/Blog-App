@@ -80,20 +80,20 @@ const ArticleDetails = () => {
       <div className="container" style={{ maxWidth: 'var(--container-md)', paddingTop: 'var(--sp-12)' }}>
         {/* Article card wrapper */}
         <div style={{ 
-          background: 'white', 
+          background: 'var(--bg-surface)', 
           borderRadius: 'var(--r-lg)',
           padding: 'var(--sp-10)',
-          boxShadow: '0 4px 20px rgba(0,0,0,0.06)',
+          boxShadow: 'var(--shadow-md)',
           border: '1px solid var(--border-default)'
         }}>
           {/* Article header */}
           <div style={{ marginBottom: 'var(--sp-8)' }}>
             <div style={{ display: 'flex', gap: 'var(--sp-2)', alignItems: 'center', marginBottom: 'var(--sp-4)', flexWrap: 'wrap' }}>
               {article.category && <span className="badge badge-sky">{article.category}</span>}
-              <span style={{ fontSize: 'var(--text-sm)', color: 'var(--text-muted)' }}>{date}</span>
+              <span style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>{date}</span>
             </div>
             
-            <h1 className="h1" style={{ marginBottom: 'var(--sp-6)' }}>{article.title}</h1>
+            <h1 className="h1" style={{ marginBottom: 'var(--sp-6)', color: 'var(--text-primary)', lineHeight: 1.25 }}>{article.title}</h1>
             
             {article.author && (
               <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--sp-3)' }}>
@@ -104,7 +104,7 @@ const ArticleDetails = () => {
                   <p style={{ fontWeight: 500, color: 'var(--text-primary)', marginBottom: 2 }}>
                     {article.author.name}
                   </p>
-                  <p style={{ fontSize: 'var(--text-sm)', color: 'var(--text-muted)' }}>
+                  <p style={{ fontSize: 'var(--text-sm)', color: 'var(--text-secondary)' }}>
                     {article.author.role === 'admin' ? 'Admin Author' : 'Author'}
                   </p>
                 </div>
@@ -118,12 +118,13 @@ const ArticleDetails = () => {
           {/* Article content */}
           <div style={{ 
             fontSize: 'var(--text-lg)', 
-            lineHeight: 1.8, 
+            lineHeight: 1.95, 
             color: 'var(--text-primary)',
             marginBottom: 'var(--sp-8)',
             maxWidth: '100%',
             wordWrap: 'break-word',
-            whiteSpace: 'pre-wrap'
+            whiteSpace: 'pre-wrap',
+            letterSpacing: '0.01em'
           }}>
             {article.content}
           </div>

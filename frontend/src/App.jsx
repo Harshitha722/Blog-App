@@ -6,9 +6,11 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Home from "./pages/Home";
 import CreateArticle from "./pages/CreateArticle";
+import EditArticle from "./pages/EditArticle";
 import ArticleDetails from "./pages/ArticleDetails";
 import AdminDashboard from "./pages/AdminDashboard";
 import MyArticles from "./pages/MyArticles";
+import MyComments from "./pages/MyComments";
 
 function App() {
   return (
@@ -22,7 +24,7 @@ function App() {
         <Route
           path="/create"
           element={
-            <ProtectedRoute roles={["author", "admin"]}>
+            <ProtectedRoute roles={["author"]}>
               <CreateArticle />
             </ProtectedRoute>
           }
@@ -37,6 +39,22 @@ function App() {
           }
         />
         <Route
+          path="/my-comments"
+          element={
+            <ProtectedRoute roles={["user", "author", "admin"]}>
+              <MyComments />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/edit-article/:id"
+          element={
+            <ProtectedRoute roles={["author"]}>
+              <EditArticle />
+            </ProtectedRoute>
+          }
+        />
+        <Route
           path="/admin"
           element={
             <ProtectedRoute roles={["admin"]}>
@@ -44,9 +62,9 @@ function App() {
             </ProtectedRoute>
           }
         />
-      </Routes>
-    </BrowserRouter>
-  );
-}
+        </Routes>
+      </BrowserRouter>
+    );
+  }
 
 export default App;

@@ -16,7 +16,7 @@ A full-stack blog platform built using MERN stack.
 
 - Frontend: React (Vite)
 - Backend: Node.js, Express
-- Database: MongoDB Atlas
+- Database: MongoDB Compass
 
 ## Setup
 
@@ -32,4 +32,5 @@ npm run dev
 cd frontend
 npm install
 npm run dev
-```
+
+

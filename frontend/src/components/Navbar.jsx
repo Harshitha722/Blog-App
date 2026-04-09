@@ -32,13 +32,18 @@ export default function Navbar() {
       <div className="container navbar__inner">
 
         <Link to="/" className="navbar__brand">
-          <div className="navbar__logo">✍️</div>
-          <span className="navbar__brand-name">Blog</span>
+          <img 
+            src="https://i.pinimg.com/1200x/83/e3/4a/83e34a9eabb6ea03a585288b079efcf7.jpg" 
+            alt="InkFlow Logo" 
+            className="navbar__brand-logo"
+            style={{ width: '36px', height: '36px', borderRadius: '12px', objectFit: 'cover' }}
+          />
+          <span className="navbar__brand-name">InkFlow</span>
         </Link>
 
         <div className="navbar__nav">
           <NavLink to="/" end className={({ isActive }) => `navbar__link${isActive ? ' active' : ''}`}>Home</NavLink>
-          {(user?.role === 'author' || user?.role === 'admin') && (
+          {user?.role === 'author' && (
             <NavLink to="/create" className={({ isActive }) => `navbar__link${isActive ? ' active' : ''}`}>Write</NavLink>
           )}
           {user?.role === 'admin' && (
@@ -64,6 +69,7 @@ export default function Navbar() {
                   {user.role !== 'user' && (
                     <Link to="/my-articles" className="navbar__dropdown-item" onClick={() => setMenuOpen(false)}>My Articles</Link>
                   )}
+                  <Link to="/my-comments" className="navbar__dropdown-item" onClick={() => setMenuOpen(false)}>My Comments</Link>
                   <hr className="navbar__dropdown-divider" />
                   <button
                     className="navbar__dropdown-item navbar__dropdown-item--danger"
@@ -95,11 +101,14 @@ export default function Navbar() {
       {menuOpen && (
         <div className="navbar__mobile-menu">
           <NavLink to="/" end        className="navbar__mobile-link" onClick={() => setMenuOpen(false)}>Home</NavLink>
-          {(user?.role === 'author' || user?.role === 'admin') && (
+          {user?.role === 'author' && (
             <NavLink to="/create"    className="navbar__mobile-link" onClick={() => setMenuOpen(false)}>Write</NavLink>
           )}
           {user?.role === 'admin' && (
             <NavLink to="/admin"     className="navbar__mobile-link" onClick={() => setMenuOpen(false)}>Dashboard</NavLink>
+          )}
+          {user && (
+            <NavLink to="/my-comments" className="navbar__mobile-link" onClick={() => setMenuOpen(false)}>My Comments</NavLink>
           )}
           <hr className="divider" />
           {user

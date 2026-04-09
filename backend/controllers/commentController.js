@@ -1,5 +1,19 @@
 const Comment = require("../models/Comment");
 
+// GET USER'S OWN COMMENTS
+exports.getUserComments = async (req, res) => {
+  try {
+    const comments = await Comment.find({ user: req.user._id })
+      .populate("article", "title _id")
+      .populate("user", "name email")
+      .sort({ createdAt: -1 });
+
+    res.json(comments);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
 // ADD COMMENT
 exports.addComment = async (req, res) => {
   try {

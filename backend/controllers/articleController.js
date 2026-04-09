@@ -1,4 +1,5 @@
 const Article = require("../models/Article");
+const Comment = require("../models/Comment");
 
 // CREATE ARTICLE
 exports.createArticle = async (req, res) => {
@@ -9,7 +10,7 @@ exports.createArticle = async (req, res) => {
       title,
       content,
       category: category || "Other",
-      image: req.file ? req.file.path : "",
+      image: req.file ? `uploads/${req.file.filename}` : "",
       author: req.user._id,
     });
 
@@ -67,9 +68,10 @@ exports.updateArticle = async (req, res) => {
 
     article.title = req.body.title || article.title;
     article.content = req.body.content || article.content;
+    article.category = req.body.category || article.category;
 
     if (req.file) {
-      article.image = req.file.path;
+      article.image = `uploads/${req.file.filename}`;
     }
 
     const updated = await article.save();
@@ -94,6 +96,12 @@ exports.deleteArticle = async (req, res) => {
       req.user.role !== "admin"
     ) {
       return res.status(403).json({ message: "Not allowed" });
+    }
+
+    if (req.query.permanent === "true") {
+      await Comment.deleteMany({ article: article._id });
+      await article.deleteOne();
+      return res.json({ message: "Article permanently deleted" });
     }
 
     article.isDeleted = true;
